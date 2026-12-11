@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Mengenal Tanaman Obat - TK Kelompok A</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARIS NAVIGASI ATAS -->
+  <header class="top-bar" id="topBar" style="display: none;">
+    <button class="btn-nav btn-home" onclick="goHome()" aria-label="Beranda">🏠 Beranda</button>
+    <div class="student-badge" id="studentBadge">Halo, Teman!</div>
+    <button class="btn-nav btn-music" id="btnMusicToggle" onclick="toggleMusic()" aria-label="Musik">🔊 Musik: ON</button>
+  </header>
+
+  <!-- PESAN KEAMANAN ANAK -->
+  <div class="safety-banner" id="safetyBanner" style="display: none;">
+    ⚠️ <strong>Ingat ya:</strong> Kita hanya belajar mengenal tanaman. Jangan memetik, mencicipi, atau mengolah tanaman tanpa pendampingan Ayah, Ibu, atau Ibu Guru!
+  </div>
+
+  <!-- KONTENER UTAMA -->
+  <main class="app-container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="page-landing" class="page active">
+      <div class="landing-card">
+        <div class="landing-illustration" id="landingGardenSvg"></div>
+        <h1 class="main-title">Petualangan Mengenal<br><span>Tanaman Obat</span></h1>
+        <p class="subtitle">Media Belajar & Bermain TK Kelompok A (Usia 4–5 Tahun)</p>
+
+        <div class="input-group">
+          <label for="childName">Siapa namamu?</label>
+          <input type="text" id="childName" placeholder="Tulis namamu di sini..." autocomplete="off">
+        </div>
+
+        <div class="landing-actions">
+          <button class="btn-big btn-start bounce" onclick="startAdventure()">🚀 MULAI PETUALANGAN</button>
+          <button class="btn-small btn-music-landing" id="btnMusicLanding" onclick="toggleMusic()">🎵 Musik Pembuka: ON</button>
+        </div>
+
+        <div class="safety-note-landing">
+          🌱 <em>Pesan Penting: Anak-anak hanya belajar mengenal tanaman obat. Jangan memetik atau mencicipi tanaman tanpa didampingi orang dewasa.</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU UTAMA -->
+    <section id="page-menu" class="page">
+      <h2 class="section-title">Pilih Petualanganmu! 🌈</h2>
+      <div class="menu-grid">
+        <button class="menu-card card-green" onclick="navigateTo('page-kenal')">
+          <span class="menu-icon">🌿</span>
+          <h3>Mengenal Tanaman</h3>
+          <p>Lihat gambar & dengarkan suaranya</p>
+        </button>
+
+        <button class="menu-card card-yellow" onclick="navigateTo('page-cerita')">
+          <span class="menu-icon">📖</span>
+          <h3>Cerita Seru</h3>
+          <p>Petualangan di Taman Tanaman Obat</p>
+        </button>
+
+        <button class="menu-card card-blue" onclick="navigateTo('page-games')">
+          <span class="menu-icon">🎮</span>
+          <h3>Permainan Seru</h3>
+          <p>4 Permainan mencocokkan & menebak</p>
+        </button>
+
+        <button class="menu-card card-pink" onclick="navigateTo('page-kuis')">
+          <span class="menu-icon">⭐</span>
+          <h3>Kuis Pintar</h3>
+          <p>Jawab 6 pertanyaan bergambar</p>
+        </button>
+
+        <button class="menu-card card-purple" onclick="navigateTo('page-evaluasi')">
+          <span class="menu-icon">🏆</span>
+          <h3>Hasil Belajarku</h3>
+          <p>Lihat bintang & kirim ke Ibu Guru</p>
+        </button>
+
+        <button class="menu-card card-orange" onclick="navigateTo('page-penutup')">
+          <span class="menu-icon">🎉</span>
+          <h3>Penutup</h3>
+          <p>Pesan semangat untukmu</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MENU PENGENALAN TANAMAN OBAT -->
+    <section id="page-kenal" class="page">
+      <h2 class="section-title">Klik Gambar Tanamannya! 👆</h2>
+      <div class="plant-grid" id="plantGrid"></div>
+
+      <!-- MODAL DETAIL TANAMAN -->
+      <div id="plantModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <button class="btn-close-modal" onclick="closePlantModal()">✖ Tutup</button>
+          <div id="modalPlantImg" class="modal-svg-box"></div>
+          <h3 id="modalPlantName" class="modal-title"></h3>
+          <button class="btn-speak" onclick="speakCurrentPlant()">🔊 Dengarkan Suara</button>
+          <div class="plant-info-box">
+            <p><strong>🌱 Bagian yang Dikenal:</strong> <span id="modalPlantPart"></span></p>
+            <p><strong>✨ Manfaat Sederhana:</strong> <span id="modalPlantBenefit"></span></p>
+          </div>
+          <div class="modal-nav-buttons">
+            <button class="btn-nav" onclick="prevPlant()">⬅️ Sebelumnya</button>
+            <button class="btn-nav" onclick="nextPlant()">Selanjutnya ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav" onclick="goHome()">⬅️ Kembali ke Menu</button>
+        <button class="btn-nav btn-next" onclick="navigateTo('page-cerita')">Lanjut ke Cerita ➡️</button>
+      </div>
+    </section>
+
+    <!-- 4. MENU CERITA -->
+    <section id="page-cerita" class="page">
+      <h2 class="section-title">Cerita: Petualangan di Taman Tanaman Obat 📖</h2>
+      <div class="story-box">
+        <div id="storyIllustration" class="story-svg"></div>
+        <div class="story-text-area">
+          <span class="story-step-badge" id="storyPageBadge">Halaman 1 dari 4</span>
+          <p id="storyText" class="story-paragraph"></p>
+          <button class="btn-speak" onclick="speakStory()">🔊 Bacakan Cerita</button>
+        </div>
+        <div class="story-controls">
+          <button class="btn-nav" id="btnStoryPrev" onclick="changeStoryPage(-1)">⬅️ Sebelumnya</button>
+          <button class="btn-nav" onclick="restartStory()">🔄 Ulangi</button>
+          <button class="btn-nav btn-next" id="btnStoryNext" onclick="changeStoryPage(1)">Lanjut ➡️</button>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav" onclick="goHome()">⬅️ Kembali ke Menu</button>
+        <button class="btn-nav btn-next" onclick="navigateTo('page-games')">Lanjut ke Permainan ➡️</button>
+      </div>
+    </section>
+
+    <!-- 5. MENU PERMAINAN INTERAKTIF -->
+    <section id="page-games" class="page">
+      <h2 class="section-title">Ayo Bermain Sambil Belajar! 🎮</h2>
+      <div class="game-selector">
+        <button class="btn-game-tab active" onclick="loadGame(1)">1. Tebak Nama</button>
+        <button class="btn-game-tab" onclick="loadGame(2)">2. Cocokkan Gambar</button>
+        <button class="btn-game-tab" onclick="loadGame(3)">3. Pilih yang Benar</button>
+        <button class="btn-game-tab" onclick="loadGame(4)">4. Kelompokkan</button>
+      </div>
+
+      <div id="gameBoard" class="game-board"></div>
+      <div id="gameFeedback" class="feedback-banner"></div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav" onclick="goHome()">⬅️ Kembali ke Menu</button>
+        <button class="btn-nav" onclick="reloadCurrentGame()">🔄 Ulangi Permainan</button>
+        <button class="btn-nav btn-next" onclick="navigateTo('page-kuis')">Lanjut ke Kuis ➡️</button>
+      </div>
+    </section>
+
+    <!-- 6. MENU KUIS -->
+    <section id="page-kuis" class="page">
+      <h2 class="section-title">Kuis Tanaman Obat ⭐</h2>
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-header">
+          <span id="quizProgress">Pertanyaan 1 dari 6</span>
+          <span id="quizScoreLive">Benar: 0</span>
+        </div>
+        <div id="quizImage" class="quiz-svg-box"></div>
+        <h3 id="quizQuestion" class="quiz-question"></h3>
+        <button class="btn-speak-small" onclick="speakQuiz()">🔊 Dengarkan Soal</button>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="feedback-banner"></div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav" onclick="goHome()">⬅️ Kembali ke Menu</button>
+        <button class="btn-nav" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+        <button class="btn-nav btn-next" onclick="navigateTo('page-evaluasi')">Lihat Hasil ➡️</button>
+      </div>
+    </section>
+
+    <!-- 7. MENU EVALUASI & INTEGRASI GOOGLE SPREADSHEET -->
+    <section id="page-evaluasi" class="page">
+      <h2 class="section-title">Hasil Belajar & Bintang Prestasi 🏆</h2>
+      <div class="eval-card">
+        <div class="stars-display" id="evalStars">⭐⭐⭐</div>
+        <table class="eval-table">
+          <tr>
+            <th>Nama Anak</th>
+            <td id="evalName">-</td>
+          </tr>
+          <tr>
+            <th>Kelas</th>
+            <td>TK Kelompok A (4–5 Tahun)</td>
+          </tr>
+          <tr>
+            <th>Jawaban Benar</th>
+            <td id="evalCorrect" class="text-green">0</td>
+          </tr>
+          <tr>
+            <th>Jawaban Salah</th>
+            <td id="evalWrong" class="text-red">0</td>
+          </tr>
+          <tr>
+            <th>Skor Akhir</th>
+            <td id="evalScore" class="score-highlight">0</td>
+          </tr>
+          <tr>
+            <th>Perkembangan Belajar</th>
+            <td id="evalNote">-</td>
+          </tr>
+        </table>
+
+        <!-- PENGATURAN GURU (GOOGLE APPS SCRIPT) -->
+        <details class="teacher-config">
+          <summary>⚙️ Pengaturan Guru: Hubungkan Google Spreadsheet</summary>
+          <div class="config-body">
+            <label for="gasUrlInput">Tempel URL Web App Google Apps Script:</label>
+            <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/...../exec">
+
+            <label for="sheetUrlInput">Tempel Tautan Google Spreadsheet (Opsional untuk akses cepat guru):</label>
+            <input type="url" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.....">
+
+            <div class="config-buttons">
+              <button class="btn-small btn-save-cfg" onclick="saveGoogleConfig()">💾 Simpan Pengaturan</button>
+              <a id="openSheetLink" href="#" target="_blank" class="btn-small btn-open-sheet" style="display:none;">📊 Buka Spreadsheet</a>
+            </div>
+            <p class="privacy-notice">🔒 <em>Privasi Terjaga: Data hanya dikirim ke Spreadsheet pribadi guru dan tidak ditampilkan secara publik.</em></p>
+          </div>
+        </details>
+
+        <div class="eval-actions">
+          <button class="btn-big btn-send-sheet" id="btnSendSheet" onclick="sendToGoogleSheet()">📤 Kirim Hasil ke Google Spreadsheet</button>
+          <p id="sheetStatus" class="sheet-status"></p>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav" onclick="goHome()">⬅️ Kembali ke Menu</button>
+        <button class="btn-nav btn-next" onclick="navigateTo('page-penutup')">Lanjut ke Penutup ➡️</button>
+      </div>
+    </section>
+
+    <!-- 8. MENU PENUTUP -->
+    <section id="page-penutup" class="page">
+      <div class="closing-card">
+        <div class="closing-emoji">🌻🎉👏</div>
+        <h2>Terima Kasih Sudah Belajar Hari Ini!</h2>
+        <p id="closingMessage" class="closing-text">
+          Kamu hebat sekali! Hari ini kamu sudah mengenal Jahe, Kunyit, Temulawak, Kencur, Serai, dan Lidah Buaya. Teruslah semangat mengenal ciptaan Tuhan di sekitar kita ya!
+        </p>
+        <div class="safety-box-closing">
+          🛡️ <strong>Pesan Ibu Guru:</strong><br>
+          Selalu minta izin dan ditemani Ayah, Ibu, atau Guru saat melihat atau menyentuh tanaman di kebun ya!
+        </div>
+        <button class="btn-speak" onclick="speakClosing()">🔊 Dengarkan Pesan Penutup</button>
+        <div class="closing-actions">
+          <button class="btn-big btn-start" onclick="restartAll()">🔄 Mulai Petualangan Baru</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
